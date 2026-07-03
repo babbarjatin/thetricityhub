@@ -5,17 +5,12 @@ interface CategoryCardProps {
   title: string;
 }
 
-export default function CategoryCard({
-  icon: Icon,
-  title,
-}: CategoryCardProps) {
+export default function CategoryCard({ icon: Icon, title }: CategoryCardProps) {
   return (
-    <div className="bg-white rounded-2xl shadow-md p-6 hover:shadow-xl transition cursor-pointer text-center border">
-      <Icon className="text-5xl text-blue-600 mx-auto mb-4" />
+    <div className="cursor-pointer rounded-2xl border bg-white p-6 text-center shadow-md transition hover:shadow-xl">
+      <Icon className="mx-auto mb-4 text-5xl text-blue-600" />
 
-      <h3 className="font-semibold text-lg">
-        {title}
-      </h3>
+      <h3 className="text-lg font-semibold">{title}</h3>
     </div>
   );
 }

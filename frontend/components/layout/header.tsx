@@ -1,49 +1,57 @@
+import Link from "next/link";
+
 export default function Header() {
   return (
-    <header className="sticky top-0 z-50 bg-white border-b border-gray-200">
-      <div className="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
-
+    <header className="sticky top-0 z-50 border-b border-gray-200 bg-white shadow-sm">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+        {/* Logo */}
         <div>
-          <h1 className="text-2xl font-bold text-blue-700">
-            TheTriCityHub
-          </h1>
-          <p className="text-xs text-gray-500">
+          <Link href="/" className="text-2xl font-extrabold tracking-tight">
+            <span className="text-gray-500">The</span>
+            <span className="text-blue-600">TriCity</span>
+            <span className="ml-2 rounded-md bg-red-600 px-2 py-1 text-xl text-white">
+              HUB
+            </span>
+          </Link>
+
+          <p className="mt-1 text-xs text-gray-800">
             Everything Local. One Search.
           </p>
         </div>
 
-        <nav className="hidden md:flex gap-8 font-medium">
-          <a href="#" className="hover:text-blue-600">
+        {/* Navigation */}
+        <nav className="hidden gap-8 font-medium text-gray-700 md:flex">
+          <Link href="/" className="transition hover:text-blue-600">
             Home
-          </a>
+          </Link>
 
-          <a href="#" className="hover:text-blue-600">
+          <Link href="/categories" className="transition hover:text-blue-600">
             Categories
-          </a>
+          </Link>
 
-          <a href="#" className="hover:text-blue-600">
+          <Link href="/businesses" className="transition hover:text-blue-600">
             Businesses
-          </a>
+          </Link>
 
-          <a href="#" className="hover:text-blue-600">
+          <Link href="/about" className="transition hover:text-blue-600">
             About
-          </a>
+          </Link>
 
-          <a href="#" className="hover:text-blue-600">
+          <Link href="/contact" className="transition hover:text-blue-600">
             Contact
-          </a>
+          </Link>
         </nav>
 
+        {/* Buttons */}
         <div className="flex gap-3">
-          <button className="px-4 py-2 rounded-lg border">
+          <button className="rounded-lg border border-gray-300 px-4 py-2 transition hover:bg-gray-100">
             Login
           </button>
 
-          <button className="px-4 py-2 rounded-lg bg-blue-700 text-white hover:bg-blue-800">
+          <button className="rounded-lg bg-blue-600 px-4 py-2 text-white transition hover:bg-blue-700">
             Add Business
           </button>
         </div>
-
       </div>
     </header>
   );

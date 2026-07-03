@@ -1,25 +1,20 @@
-import { businesses } from "@/data/businesses";
-import BusinessCard from "@/components/ui/BusinessCard";
-import SectionHeading from "@/components/ui/SectionHeading";
+import BusinessCard from "@/components/business/BusinessCard";
 
-export default function FeaturedBusinesses() {
+interface Props {
+  businesses: any[];
+}
+
+export default function FeaturedBusinesses({ businesses }: Props) {
   return (
-    <section className="py-20 bg-white">
-      <div className="max-w-7xl mx-auto px-6">
-        <SectionHeading
-          title="Featured Businesses"
-          subtitle="Trusted local businesses in Tricity"
-        />
+    <section className="bg-white py-20">
+      <div className="mx-auto max-w-7xl px-6">
+        <h2 className="mb-10 text-center text-4xl font-bold">
+          Featured Businesses
+        </h2>
 
-        <div className="grid md:grid-cols-3 gap-8">
+        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
           {businesses.map((business) => (
-            <BusinessCard
-              key={business.id}
-              name={business.name}
-              category={business.category}
-              address={business.address}
-              rating={business.rating}
-            />
+            <BusinessCard key={business.id} business={business} />
           ))}
         </div>
       </div>

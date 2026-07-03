@@ -8,14 +8,10 @@ export default function SectionHeading({
   subtitle,
 }: SectionHeadingProps) {
   return (
-    <div className="text-center mb-10">
+    <div className="mb-10 text-center">
       <h2 className="text-4xl font-bold text-gray-900">{title}</h2>
 
-      {subtitle && (
-        <p className="mt-3 text-gray-600 text-lg">
-          {subtitle}
-        </p>
-      )}
+      {subtitle && <p className="mt-3 text-lg text-gray-600">{subtitle}</p>}
     </div>
   );
 }
