@@ -1,123 +1,186 @@
 import Link from "next/link";
-import Image from "next/image";
+import { revalidatePath } from "next/cache";
+import { prisma } from "@/lib/prisma";
+import DeleteButton from "./DeleteButton";
 
-import { getBusinesses } from "@/lib/business";
-import DeleteBusinessButton from "@/components/admin/DeleteBusinessButton";
-export default async function AdminBusinessesPage() {
-  const businesses = await getBusinesses();
+async function deleteBusiness(id: number) {
+  "use server";
+
+  await prisma.business.delete({
+    where: {
+      id,
+    },
+  });
+
+  revalidatePath("/admin/businesses");
+}
+
+export default async function BusinessesPage() {
+  const businesses = await prisma.business.findMany({
+    include: {
+      category: true,
+    },
+    orderBy: {
+      createdAt: "desc",
+    },
+  });
 
   return (
     <div>
+
       {/* Header */}
 
-      <div className="mb-8 flex items-center justify-between">
-        <div>
-          <h1 className="text-4xl font-bold">Businesses</h1>
+      <div className="flex items-center justify-between mb-8">
 
-          <p className="mt-1 text-gray-500">Manage all business listings</p>
+        <div>
+
+          <h1 className="text-3xl font-bold">
+            Businesses
+          </h1>
+
+          <p className="text-gray-500">
+            Manage all registered businesses
+          </p>
+
         </div>
 
         <Link
           href="/admin/businesses/new"
-          className="rounded-lg bg-blue-600 px-6 py-3 text-white hover:bg-blue-700"
+          className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-xl"
         >
           + Add Business
         </Link>
+
       </div>
 
       {/* Table */}
 
-      <div className="overflow-x-auto rounded-2xl bg-white shadow">
+      <div className="bg-white rounded-2xl shadow overflow-hidden">
+
         <table className="w-full">
+
           <thead className="bg-slate-100">
-            <tr className="text-left">
-              <th className="p-4">Logo</th>
 
-              <th className="p-4">Business</th>
+            <tr>
 
-              <th className="p-4">Category</th>
+              <th className="text-left p-4">Business</th>
 
-              <th className="p-4">Location</th>
+              <th className="text-left p-4">Category</th>
 
-              <th className="p-4">Rating</th>
+              <th className="text-left p-4">City</th>
 
-              <th className="p-4">Status</th>
+              <th className="text-left p-4">Rating</th>
 
-              <th className="p-4 text-right">Actions</th>
+              <th className="text-left p-4">Status</th>
+
+              <th className="text-right p-4">
+                Actions
+              </th>
+
             </tr>
+
           </thead>
 
           <tbody>
+
             {businesses.map((business) => (
-              <tr key={business.id} className="border-t hover:bg-slate-50">
-                {/* Logo */}
+
+              <tr
+                key={business.id}
+                className="border-t hover:bg-slate-50"
+              >
 
                 <td className="p-4">
-                  <Image
-                    src={business.image || "/business/default.jpg"}
-                    alt={business.name}
-                    width={60}
-                    height={60}
-                    className="rounded-lg object-cover"
-                  />
-                </td>
 
-                {/* Name */}
+                  <div className="flex items-center gap-4">
 
-                <td className="p-4">
-                  <div className="font-semibold">{business.name}</div>
+                    <img
+                      src={
+                        business.image ??
+                        "/business/default.jpg"
+                      }
+                      alt={business.name}
+                      className="w-14 h-14 rounded-lg object-cover"
+                    />
 
-                  <div className="text-sm text-gray-500">
-                    ID : {business.id}
+                    <div>
+
+                      <div className="font-semibold">
+                        {business.name}
+                      </div>
+
+                      <div className="text-sm text-gray-500">
+                        {business.location}
+                      </div>
+
+                    </div>
+
                   </div>
+
                 </td>
 
-                {/* Category */}
-
-                <td className="p-4">{business.category.name}</td>
-
-                {/* Location */}
-
-                <td className="p-4">{business.location}</td>
-
-                {/* Rating */}
-
-                <td className="p-4">⭐ {business.rating}</td>
-
-                {/* Status */}
-
                 <td className="p-4">
-                  <span className="rounded-full bg-green-100 px-3 py-1 text-sm text-green-700">
-                    Active
-                  </span>
+                  {business.category.name}
                 </td>
 
-                {/* Actions */}
+                <td className="p-4">
+                  {business.city ?? "-"}
+                </td>
 
                 <td className="p-4">
-                  <div className="flex justify-end gap-2">
-                    <Link
-                      href={`/business/${business.id}`}
-                      className="rounded-lg bg-slate-200 px-3 py-2 hover:bg-slate-300"
-                    >
-                      View
-                    </Link>
+                  ⭐ {business.rating.toFixed(1)}
+                </td>
+
+                <td className="p-4">
+
+                  <div className="flex gap-2">
+
+                    {business.featured && (
+                      <span className="bg-yellow-100 text-yellow-700 text-xs px-2 py-1 rounded-full">
+                        Featured
+                      </span>
+                    )}
+
+                    {business.verified && (
+                      <span className="bg-green-100 text-green-700 text-xs px-2 py-1 rounded-full">
+                        Verified
+                      </span>
+                    )}
+
+                  </div>
+
+                </td>
+
+                <td className="p-4">
+
+                  <div className="flex justify-end gap-3">
 
                     <Link
                       href={`/admin/businesses/${business.id}/edit`}
-                      className="rounded-lg bg-blue-600 px-3 py-2 text-white hover:bg-blue-700"
+                      className="text-blue-600 hover:underline"
                     >
                       Edit
                     </Link>
 
-                    <DeleteBusinessButton id={business.id} />
+                    <DeleteButton
+                      id={business.id}
+                      action={deleteBusiness}
+                    />
+
                   </div>
+
                 </td>
+
               </tr>
+
             ))}
+
           </tbody>
+
         </table>
+
       </div>
+
     </div>
   );
 }

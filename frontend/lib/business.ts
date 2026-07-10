@@ -16,8 +16,25 @@ export async function getBusiness(id: number) {
     where: {
       id,
     },
+
     include: {
       category: true,
+
+      galleryImages: {
+        orderBy: {
+          sortOrder: "asc",
+        },
+      },
+
+      reviewsList: {
+        where: {
+          approved: true,
+        },
+
+        orderBy: {
+          createdAt: "desc",
+        },
+      },
     },
   });
 }
@@ -121,8 +138,15 @@ export async function getFilteredBusinesses({
     where,
 
     include: {
-      category: true,
+  category: true,
+
+  galleryImages: {
+    take: 1,
+    orderBy: {
+      sortOrder: "asc",
     },
+  },
+},
 
     orderBy:
       sort === "name"
@@ -142,3 +166,101 @@ export async function getFilteredBusinesses({
     totalPages: Math.ceil(total / limit),
   };
 }
+
+export async function searchBusinesses(keyword: string) {
+  if (!keyword.trim()) return [];
+
+  return prisma.business.findMany({
+    where: {
+      OR: [
+        {
+          name: {
+            contains: keyword,
+            mode: "insensitive",
+          },
+        },
+        {
+          description: {
+            contains: keyword,
+            mode: "insensitive",
+          },
+        },
+        {
+          city: {
+            contains: keyword,
+            mode: "insensitive",
+          },
+        },
+        {
+          area: {
+            contains: keyword,
+            mode: "insensitive",
+          },
+        },
+        {
+          keywords: {
+            contains: keyword,
+            mode: "insensitive",
+          },
+        },
+        {
+          category: {
+            name: {
+              contains: keyword,
+              mode: "insensitive",
+            },
+          },
+        },
+      ],
+    },
+
+    include: {
+  category: true,
+
+  galleryImages: {
+    take: 1,
+    orderBy: {
+      sortOrder: "asc",
+    },
+  },
+},
+
+    orderBy: [
+      {
+        featured: "desc",
+      },
+      {
+        verified: "desc",
+      },
+      {
+        rating: "desc",
+      },
+    ],
+
+    take: 20,
+  });
+}
+export async function getSimilarBusinesses(
+  categoryId: number,
+  currentBusinessId: number
+) {
+  return prisma.business.findMany({
+    where: {
+      categoryId,
+      NOT: {
+        id: currentBusinessId,
+      },
+    },
+
+    include: {
+      category: true,
+    },
+
+    orderBy: {
+      rating: "desc",
+    },
+
+    take: 4,
+  });
+}
+

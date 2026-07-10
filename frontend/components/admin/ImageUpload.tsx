@@ -8,21 +8,18 @@ interface Props {
   defaultValue?: string;
 }
 
-export default function ImageUpload({ label, name, defaultValue = "" }: Props) {
-  const [preview, setPreview] = useState(defaultValue);
+export default function ImageUploader({
+  label,
+  name,
+  defaultValue = "",
+}: Props) {
+  const [image, setImage] = useState(defaultValue);
   const [uploading, setUploading] = useState(false);
 
-  async function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
-    const file = e.target.files?.[0];
-
-    if (!file) return;
-
-    setPreview(URL.createObjectURL(file));
-
+  async function uploadImage(file: File) {
     setUploading(true);
 
     const formData = new FormData();
-
     formData.append("file", file);
 
     const res = await fetch("/api/upload", {
@@ -32,32 +29,84 @@ export default function ImageUpload({ label, name, defaultValue = "" }: Props) {
 
     const data = await res.json();
 
+    setImage(data.url);
+
     setUploading(false);
-
-    if (data.url) {
-      setPreview(data.url);
-
-      (document.getElementById(name) as HTMLInputElement).value = data.url;
-    }
   }
 
   return (
-    <div className="space-y-4">
-      <label className="font-medium">{label}</label>
+    <div className="space-y-2">
 
-      <input type="file" accept="image/*" onChange={handleChange} />
+      <label className="font-semibold">
+        {label}
+      </label>
 
-      <input type="hidden" id={name} name={name} />
+      {image && (
 
-      {uploading && <p className="text-blue-600">Uploading...</p>}
+  <div className="relative">
 
-      {preview && (
-        <img
-          src={preview}
-          alt=""
-          className="h-40 w-40 rounded-xl border object-cover"
-        />
+    <img
+      src={image}
+      className="w-full h-56 object-cover rounded-2xl shadow-lg"
+    />
+
+    <div className="absolute top-3 right-3 bg-green-600 text-white px-3 py-1 rounded-full text-sm shadow">
+
+      ✔ Uploaded
+
+    </div>
+
+  </div>
+
+)}
+
+      <input
+        type="hidden"
+        name={name}
+        value={image}
+      />
+
+      <label className="cursor-pointer">
+
+  <div className="border-2 border-dashed border-slate-300 rounded-2xl h-52 flex flex-col items-center justify-center hover:border-blue-500 hover:bg-blue-50 transition">
+
+    <div className="text-5xl mb-3">
+      📷
+    </div>
+
+    <p className="font-semibold text-slate-700">
+      Click to Upload
+    </p>
+
+    <p className="text-sm text-gray-500 mt-1">
+      JPG, PNG or WEBP
+    </p>
+
+  </div>
+
+  <input
+    type="file"
+    accept="image/*"
+    className="hidden"
+    onChange={(e) => {
+      if (e.target.files?.[0]) {
+        uploadImage(e.target.files[0]);
+      }
+    }}
+  />
+
+</label>
+
+      {uploading && (
+        <p className="text-blue-600">
+          <div className="bg-blue-100 text-blue-700 rounded-xl p-3 text-center">
+
+Uploading image...
+
+</div>
+        </p>
       )}
+
     </div>
   );
 }

@@ -1,5 +1,5 @@
-import SearchBar from "@/components/ui/SearchBar";
 
+import SmartSearch from "@/components/search/SmartSearch";
 export default function Hero() {
   return (
     <section className="bg-gradient-to-r from-blue-700 to-blue-900 text-white">
@@ -14,7 +14,7 @@ export default function Hero() {
         </p>
 
         <div className="mt-10">
-          <SearchBar />
+         <SmartSearch />
         </div>
       </div>
     </section>

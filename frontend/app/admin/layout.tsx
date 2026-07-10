@@ -1,15 +1,30 @@
+import Link from "next/link";
+import { auth } from "@/lib/auth/auth"; import { redirect } from "next/navigation";
 import AdminSidebar from "@/components/admin/AdminSidebar";
 
-export default function AdminLayout({
+export default async function AdminLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const session = await auth();
+  if (!session) { redirect("/login"); }
+  if (session.user.role !== "ADMIN") { redirect("/"); }
   return (
-    <div className="flex min-h-screen">
-      <AdminSidebar />
+    <div className="min-h-screen flex bg-slate-100">
 
-      <main className="flex-1 bg-slate-100 p-8">{children}</main>
+      {/* Sidebar */}
+
+      <AdminSidebar/>
+      
+      {/* Main */}
+
+      <main className="pt-0 px-8 pb-8">
+
+        {children}
+
+      </main>
+
     </div>
   );
 }

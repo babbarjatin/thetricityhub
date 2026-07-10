@@ -1,14 +1,17 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextResponse } from "next/server";
 import cloudinary from "@/lib/cloudinary";
 
-export async function POST(req: NextRequest) {
+export async function POST(request: Request) {
   try {
-    const data = await req.formData();
+    const data = await request.formData();
 
     const file = data.get("file") as File;
 
     if (!file) {
-      return NextResponse.json({ error: "No file uploaded" }, { status: 400 });
+      return NextResponse.json(
+        { error: "No file uploaded" },
+        { status: 400 }
+      );
     }
 
     const bytes = await file.arrayBuffer();
@@ -30,9 +33,7 @@ export async function POST(req: NextRequest) {
     });
 
     return NextResponse.json({
-      success: true,
       url: result.secure_url,
-      public_id: result.public_id,
     });
   } catch (error) {
     console.error(error);

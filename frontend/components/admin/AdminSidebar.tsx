@@ -2,13 +2,13 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-
+import LogoutButton from "./LogoutButton";
 import {
   LayoutDashboard,
   Building2,
   FolderTree,
   Users,
-  Star,
+  Star, 
   Settings,
   PlusCircle,
 } from "lucide-react";
@@ -49,42 +49,61 @@ const menu = [
     href: "/admin/settings",
     icon: Settings,
   },
+  
 ];
 
 export default function AdminSidebar() {
   const pathname = usePathname();
 
-  return (
-    <aside className="min-h-screen w-64 bg-slate-900 text-white">
-      <div className="border-b border-slate-700 p-6">
-        <h2 className="text-2xl font-bold">Admin Panel</h2>
+return (
+  <aside className="flex flex-col min-h-screen w-64 bg-slate-900 text-white">
 
-        <p className="mt-1 text-sm text-slate-400">The TriCityHUB</p>
-      </div>
+    <div className="border-b border-slate-700 p-6">
+      <h2 className="text-2xl font-bold">
+        Admin Panel
+      </h2>
 
-      <nav className="space-y-2 p-4">
-        {menu.map((item) => {
-          const Icon = item.icon;
+      <p className="mt-1 text-sm text-slate-400">
+        The TriCityHUB
+      </p>
+    </div>
 
-          const active = pathname === item.href;
+    <nav className="flex-1 space-y-2 p-4">
 
-          return (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={`flex items-center gap-3 rounded-lg px-4 py-3 transition-all ${
-                active
-                  ? "bg-blue-600 text-white"
-                  : "text-slate-300 hover:bg-slate-800"
-              }`}
-            >
-              <Icon size={20} />
+      {menu.map((item) => {
 
-              <span>{item.title}</span>
-            </Link>
-          );
-        })}
-      </nav>
-    </aside>
-  );
+        const Icon = item.icon;
+
+        const active = pathname === item.href;
+
+        return (
+          <Link
+            key={item.href}
+            href={item.href}
+            className={`flex items-center gap-3 rounded-lg px-4 py-3 transition-all ${
+              active
+                ? "bg-blue-600 text-white"
+                : "text-slate-300 hover:bg-slate-800"
+            }`}
+          >
+            <Icon size={20} />
+
+            <span>{item.title}</span>
+
+          </Link>
+        );
+
+      })}
+
+    </nav>
+
+    <div className="p-4 border-t border-slate-700">
+      <LogoutButton />
+    </div>
+<nav>
+  ...
+</nav>
+</aside>
+);
+
 }

@@ -1,4 +1,8 @@
 import { prisma } from "@/lib/prisma";
+import StatCard from "@/components/ui/StatCard"; 
+import DashboardGrid from "@/components/ui/DashboardGrid";
+
+
 
 export default async function AdminStats() {
   const [businesses, categories] = await Promise.all([
@@ -30,16 +34,58 @@ export default async function AdminStats() {
   ];
 
   return (
-    <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4">
-      {stats.map((stat) => (
-        <div key={stat.title} className="rounded-xl bg-white p-6 shadow">
-          <div className={`h-12 w-12 rounded-lg ${stat.color}`} />
+    
+<DashboardGrid>
 
-          <h3 className="mt-4 text-gray-500">{stat.title}</h3>
+<StatCard
+title="Businesses"
+value={stats.businesses}
+icon="🏢"
+subtitle="+12 this month"
+color="from-blue-500 to-cyan-500"
+/>
 
-          <p className="mt-2 text-4xl font-bold">{stat.value}</p>
-        </div>
-      ))}
-    </div>
+<StatCard
+title="Owners"
+value={stats.owners}
+icon="👤"
+subtitle="Growing steadily"
+color="from-purple-500 to-pink-500"
+/>
+
+<StatCard
+title="Users"
+value={stats.users}
+icon="👥"
+subtitle="Active members"
+color="from-green-500 to-emerald-500"
+/>
+
+<StatCard
+title="Reviews"
+value={stats.reviews}
+icon="⭐"
+subtitle="Customer feedback"
+color="from-yellow-500 to-orange-500"
+/>
+
+<StatCard
+title="Enquiries"
+value={stats.enquiries}
+icon="📨"
+subtitle="New leads"
+color="from-indigo-500 to-violet-500"
+/>
+
+<StatCard
+title="Revenue"
+value={`₹${stats.revenue.toLocaleString()}`}
+icon="💰"
+subtitle="Monthly income"
+color="from-emerald-500 to-teal-500"
+/>
+
+</DashboardGrid>
+
   );
 }

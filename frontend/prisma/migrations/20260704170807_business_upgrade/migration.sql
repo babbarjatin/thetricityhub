@@ -1,0 +1,16 @@
+-- AlterTable
+ALTER TABLE "Business" ADD COLUMN     "amenities" JSONB,
+ADD COLUMN     "area" TEXT,
+ADD COLUMN     "city" TEXT,
+ADD COLUMN     "featured" BOOLEAN NOT NULL DEFAULT false,
+ADD COLUMN     "featuredUntil" TIMESTAMP(3),
+ADD COLUMN     "googleMapLink" TEXT,
+ADD COLUMN     "keywords" TEXT,
+ADD COLUMN     "ownerName" TEXT,
+ADD COLUMN     "ownerPhone" TEXT,
+ADD COLUMN     "pincode" TEXT,
+ADD COLUMN     "premium" BOOLEAN NOT NULL DEFAULT false,
+ADD COLUMN     "priceRange" TEXT,
+ADD COLUMN     "services" JSONB,
+ADD COLUMN     "verified" BOOLEAN NOT NULL DEFAULT false,
+ADD COLUMN     "views" INTEGER NOT NULL DEFAULT 0;
